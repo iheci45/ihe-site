@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IHE — Ivoire Hygiène Environnement | Désinsectisation, Dératisation & Certification Phytosanitaire</title>
+<meta name="description" content="Ivoire Hygiène Environnement (IHE) : désinsectisation, dératisation, fumigation agro-alimentaire, nettoyage de bureaux et certification phytosanitaire à Abidjan et dans la sous-région.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg:        #F1F4EC;
+  --bg-alt:    #E7EDDD;
+  --panel:     #FFFFFF;
+  --ink:       #13261C;
+  --ink-soft:  #445448;
+  --ink-faint: #7C8A7E;
+  --green:     #1E7A49;
+  --green-dk:  #145536;
+  --forest:    #0B2318;
+  --forest-2:  #0F2E1F;
+  --gold:      #D99A3D;
+  --gold-dk:   #B67A25;
+  --red:       #C0392B;
+  --line:      rgba(19,38,28,0.14);
+  --line-soft: rgba(19,38,28,0.08);
+
+  --f-display: 'Big Shoulders Display', sans-serif;
+  --f-mono:    'Space Mono', monospace;
+  --f-body:    'Manrope', sans-serif;
+
+  --radius:    2px;
+  --container: 1180px;
+
+  --ease: cubic-bezier(.16,.8,.24,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+ul{ margin:0; padding:0; list-style:none; }
+p{ margin:0; }
+button{ font-family:inherit; cursor:pointer; }
+
+::selection{ background:var(--gold); color:var(--forest); }
+
+:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:0.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+.wrap{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 28px;
+}
+
+.eyebrow{
+  font-family:var(--f-mono);
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--green-dk);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 14px;
+}
+.eyebrow::before{
+  content:"";
+  width:22px;
+  height:1px;
+  background:var(--gold-dk);
+  display:inline-block;
+}
+
+h1,h2,h3,h4{
+  font-family:var(--f-display);
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.005em;
+  line-height:.96;
+  margin:0;
+  color:var(--ink);
+}
+
+.section{ padding:96px 0; position:relative; }
+.section-tight{ padding:64px 0; }
+@media (max-width:720px){
+  .section{ padding:64px 0; }
+  .section-tight{ padding:48px 0; }
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--f-mono);
+  font-size:13px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:15px 26px;
+  border-radius:var(--radius);
+  border:1.5px solid transparent;
+  transition:transform .25s var(--ease), background .25s, color .25s, border-color .25s;
+  white-space:nowrap;
+}
+.btn:hover{ transform:translateY(-2px); }
+.btn-primary{ background:var(--green); color:#fff; }
+.btn-primary:hover{ background:var(--green-dk); }
+.btn-ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
+.btn-ghost:hover{ border-color:var(--ink); }
+.btn-light{ background:#fff; color:var(--forest); }
+.btn-light:hover{ background:var(--gold); color:var(--forest); }
+.btn-gold{ background:var(--gold); color:var(--forest); }
+.btn-gold:hover{ background:var(--gold-dk); }
+
+.badge{
+  font-family:var(--f-mono);
+  font-size:11.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:9px 16px;
+  border:1px solid var(--line);
+  border-radius:100px;
+  color:var(--ink-soft);
+  background:var(--panel);
+}
+
+/* reveal on scroll */
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+.reveal.in{ opacity:1; transform:translateY(0); }
+.reveal-stagger > *{ transition-delay:calc(var(--i,0) * 70ms); }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header.site{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:100;
+  padding:20px 0;
+  transition:padding .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease);
+}
+header.site .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+header.site.scrolled{
+  padding:12px 0;
+  background:rgba(241,244,236,0.92);
+  backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 var(--line);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.brand-mark{
+  width:44px; height:44px;
+  border-radius:50%;
+  background:var(--forest);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--f-display);
+  font-weight:900;
+  font-size:16px;
+  letter-spacing:.02em;
+  flex:none;
+}
+.brand-word{
+  font-family:var(--f-mono);
+  font-size:12.5px;
+  letter-spacing:.03em;
+  line-height:1.25;
+}
+.brand-word b{
+  display:block;
+  font-family:var(--f-display);
+  font-size:19px;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  color:var(--ink);
+}
+nav.main{
+  display:flex;
+  gap:30px;
+}
+nav.main a{
+  font-family:var(--f-mono);
+  font-size:12.5px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  position:relative;
+  padding:4px 0;
+}
+nav.main a::after{
+  content:"";
+  position:absolute;
+  left:0; right:100%;
+  bottom:0;
+  height:2px;
+  background:var(--gold-dk);
+  transition:right .3s var(--ease);
+}
+nav.main a:hover,nav.main a.active{ color:var(--ink); }
+nav.main a:hover::after,nav.main a.active::after{ right:0; }
+
+.header-cta{ display:flex; align-items:center; gap:14px; }
+.header-cta .tel{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--f-mono);
+  font-size:13px;
+  color:var(--ink);
+}
+.burger{
+  display:none;
+  width:42px;height:42px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:var(--radius);
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:5px;
+}
+.burger span{ width:18px; height:2px; background:var(--ink); display:block; }
+
+@media (max-width:980px){
+  nav.main{ display:none; }
+  .header-cta .tel span.tel-label{ display:none; }
+  .burger{ display:flex; }
+}
+
+.mobile-nav{
+  position:fixed;
+  inset:0;
+  background:var(--forest);
+  z-index:200;
+  display:flex;
+  flex-direction:column;
+  padding:26px 28px;
+  transform:translateX(100%);
+  transition:transform .4s var(--ease);
+}
+.mobile-nav.open{ transform:translateX(0); }
+.mobile-nav .close-row{ display:flex; justify-content:flex-end; }
+.mobile-nav .close-row button{
+  width:42px;height:42px;
+  border:1px solid rgba(255,255,255,.25);
+  background:transparent;
+  color:#fff;
+  border-radius:var(--radius);
+  font-size:18px;
+}
+.mobile-nav ul{ margin-top:40px; display:flex; flex-direction:column; gap:6px; }
+.mobile-nav a{
+  font-family:var(--f-display);
+  font-size:34px;
+  text-transform:uppercase;
+  color:#fff;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.mobile-nav .mn-contact{
+  margin-top:auto;
+  color:rgba(255,255,255,.7);
+  font-family:var(--f-mono);
+  font-size:13px;
+  line-height:2;
+}
+.mobile-nav .mn-contact a{ color:#fff; font-size:13px; border:none; padding:0; text-transform:none; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  padding:168px 0 0;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 900px 500px at 82% -10%, rgba(30,122,73,.14), transparent 60%),
+    var(--bg);
+}
+.hero .wrap{ position:relative; z-index:2; }
+.mist{
+  position:absolute; inset:0;
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
+}
+.mist span{
+  position:absolute;
+  bottom:-10%;
+  width:220px; height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(30,122,73,.10), transparent 70%);
+  filter:blur(6px);
+  animation:drift 18s linear infinite;
+}
+.mist span:nth-child(1){ left:6%;  width:260px; height:260px; animation-duration:22s; animation-delay:0s; }
+.mist span:nth-child(2){ left:28%; width:160px; height:160px; animation-duration:16s; animation-delay:-4s; }
+.mist span:nth-child(3){ left:52%; width:300px; height:300px; animation-duration:26s; animation-delay:-9s; }
+.mist span:nth-child(4){ left:74%; width:190px; height:190px; animation-duration:19s; animation-delay:-2s; }
+.mist span:nth-child(5){ left:88%; width:230px; height:230px; animation-duration:24s; animation-delay:-13s; }
+@keyframes drift{
+  0%{ transform:translateY(0) translateX(0); opacity:0; }
+  10%{ opacity:1; }
+  90%{ opacity:1; }
+  100%{ transform:translateY(-620px) translateX(40px); opacity:0; }
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.5fr .9fr;
+  gap:50px;
+  align-items:start;
+}
+.hero-head h1{
+  font-size:clamp(40px, 6.2vw, 88px);
+  display:flex;
+  flex-direction:column;
+}
+.hero-head h1 span{ display:block; }
+.hero-head h1 span.accent{ color:var(--green); }
+.hero-sub{
+  margin-top:26px;
+  max-width:540px;
+  font-size:18px;
+  color:var(--ink-soft);
+}
+.hero-actions{
+  margin-top:38px;
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.stamp-wrap{
+  display:flex;
+  justify-content:center;
+  padding-top:8px;
+}
+.stamp{
+  width:220px; height:220px;
+  position:relative;
+}
+.stamp svg{ width:100%; height:100%; }
+.stamp .stamp-rotate{
+  animation:spin 26s linear infinite;
+  transform-origin:110px 110px;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.stamp-center{
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column;
+  text-align:center;
+}
+.stamp-center b{
+  font-family:var(--f-display);
+  font-size:15px;
+  color:var(--forest);
+  letter-spacing:.02em;
+}
+.stamp-center small{
+  font-family:var(--f-mono);
+  font-size:9px;
+  color:var(--green-dk);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+/* hazard ticker */
+.ticker{
+  margin-top:78px;
+  background:var(--forest);
+  color:#fff;
+  overflow:hidden;
+  position:relative;
+  border-top:4px solid var(--gold);
+  border-bottom:4px solid var(--gold);
+}
+.ticker .row{
+  display:flex;
+  white-space:nowrap;
+  animation:tick 34s linear infinite;
+}
+.ticker:hover .row{ animation-play-state:paused; }
+.ticker span{
+  font-family:var(--f-mono);
+  font-size:14px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:16px 26px;
+  display:inline-flex;
+  align-items:center;
+  gap:26px;
+}
+.ticker span::after{ content:"✕"; color:var(--gold); }
+@keyframes tick{
+  from{ transform:translateX(0); }
+  to{ transform:translateX(-50%); }
+}
+
+/* ============================================================
+   PILLAR CHIPS
+   ============================================================ */
+.pillars-nav{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  padding:40px 0 0;
+}
+.pillar-chip{
+  flex:1 1 260px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  padding:22px 22px 20px;
+  border-radius:var(--radius);
+  transition:border-color .25s, transform .25s var(--ease), box-shadow .25s;
+  position:relative;
+}
+.pillar-chip:hover{
+  border-color:var(--green);
+  transform:translateY(-4px);
+  box-shadow:0 14px 30px -18px rgba(11,35,24,.35);
+}
+.pillar-chip .pc-icon{ width:30px; height:30px; color:var(--green); margin-bottom:14px; }
+.pillar-chip h4{
+  font-size:19px;
+  text-transform:none;
+  font-family:var(--f-body);
+  font-weight:800;
+  letter-spacing:0;
+}
+.pillar-chip p{ margin-top:8px; font-size:13.5px; color:var(--ink-faint); }
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about{ background:var(--bg-alt); }
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr .82fr;
+  gap:64px;
+  align-items:center;
+}
+.about h2{ font-size:clamp(28px,3.4vw,42px); max-width:11ch; }
+.about-body{ margin-top:22px; color:var(--ink-soft); font-size:16.5px; max-width:52ch; }
+.about-body p + p{ margin-top:14px; }
+.motto{
+  margin-top:36px;
+  display:flex;
+  gap:0;
+  font-family:var(--f-display);
+  font-size:clamp(20px,2.6vw,30px);
+  color:var(--forest);
+  flex-wrap:wrap;
+}
+.motto span{ padding-right:16px; margin-right:16px; border-right:2px solid var(--gold); }
+.motto span:last-child{ border-right:none; }
+
+.about-panel{
+  background:var(--forest);
+  border-radius:var(--radius);
+  padding:40px 32px;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.about-panel::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size:14px 14px;
+  opacity:.5;
+}
+.about-panel-inner{ position:relative; z-index:1; }
+.about-stat{ display:flex; align-items:baseline; gap:10px; margin-bottom:22px; }
+.about-stat:last-child{ margin-bottom:0; }
+.about-stat b{ font-family:var(--f-display); font-size:40px; color:var(--gold); line-height:1; }
+.about-stat span{ font-family:var(--f-mono); font-size:12px; letter-spacing:.04em; color:rgba(255,255,255,.75); text-transform:uppercase; }
+.about-divider{ height:1px; background:rgba(255,255,255,.14); margin:22px 0; }
+
+@media (max-width:900px){
+  .hero-grid{ grid-template-columns:1fr; }
+  .stamp-wrap{ justify-content:flex-start; padding-top:26px; }
+  .about-grid{ grid-template-columns:1fr; }
+}
+
+/* ============================================================
+   SERVICES / TABS
+   ============================================================ */
+.services-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:24px;
+  flex-wrap:wrap;
+  margin-bottom:44px;
+}
+.services-head h2{ font-size:clamp(28px,3.6vw,46px); max-width:14ch; }
+
+.tabbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  margin-bottom:36px;
+}
+.tabbtn{
+  background:none; border:none;
+  font-family:var(--f-mono);
+  font-size:12.5px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  padding:14px 4px;
+  margin-right:26px;
+  border-bottom:2px solid transparent;
+  transition:color .2s, border-color .2s;
+}
+.tabbtn:hover{ color:var(--ink); }
+.tabbtn.active{ color:var(--green-dk); border-color:var(--green); }
+
+.tabpanel{ display:none; }
+.tabpanel.active{ display:block; }
+
+.subgrid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:2px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.subcard{
+  background:var(--panel);
+  padding:30px;
+}
+.subcard .sc-icon{ width:28px; height:28px; color:var(--green); margin-bottom:16px; }
+.subcard h4{
+  font-family:var(--f-body);
+  font-weight:800;
+  text-transform:none;
+  font-size:17px;
+  letter-spacing:0;
+  margin-bottom:12px;
+}
+.subcard ul{ display:flex; flex-direction:column; gap:9px; }
+.subcard li{
+  font-size:14.5px;
+  color:var(--ink-soft);
+  padding-left:16px;
+  position:relative;
+}
+.subcard li::before{
+  content:"";
+  position:absolute; left:0; top:8px;
+  width:6px; height:6px;
+  background:var(--gold-dk);
+}
+
+@media (max-width:720px){
+  .subgrid{ grid-template-columns:1fr; }
+}
+
+.service-simple{
+  display:grid;
+  grid-template-columns:.9fr 1.4fr;
+  gap:2px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.service-simple .ss-side{
+  background:var(--forest);
+  color:#fff;
+  padding:34px 30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.service-simple .ss-side .ss-icon{ width:34px;height:34px; color:var(--gold); margin-bottom:16px; }
+.service-simple .ss-side h4{ font-size:22px; text-transform:uppercase; }
+.service-simple .ss-main{
+  background:var(--panel);
+  padding:34px 30px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-content:center;
+}
+.pill{
+  font-family:var(--f-mono);
+  font-size:13px;
+  padding:10px 16px;
+  border:1px solid var(--line);
+  border-radius:100px;
+  color:var(--ink-soft);
+}
+@media (max-width:720px){ .service-simple{ grid-template-columns:1fr; } }
+
+/* ============================================================
+   PESTS GRID
+   ============================================================ */
+.pests{ background:var(--forest); color:#fff; }
+.pests .eyebrow{ color:var(--gold); }
+.pests .eyebrow::before{ background:var(--gold); }
+.pests h2{ color:#fff; font-size:clamp(28px,3.6vw,46px); max-width:16ch; }
+.pests-sub{ color:rgba(255,255,255,.6); margin-top:16px; max-width:48ch; font-size:15px; }
+.pest-grid{
+  margin-top:44px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:rgba(255,255,255,.12);
+}
+@media (max-width:820px){ .pest-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:520px){ .pest-grid{ grid-template-columns:1fr; } }
+
+.pest{
+  background:var(--forest-2);
+  padding:30px 24px;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.pest .pest-icon{
+  width:46px; height:46px;
+  color:#EAF0E7;
+  transition:transform .3s var(--ease), color .3s;
+}
+.pest .pest-label{
+  display:block;
+  margin-top:16px;
+  font-family:var(--f-mono);
+  font-size:13px;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.85);
+  transition:color .3s;
+}
+.pest .pest-status{
+  display:block;
+  margin-top:4px;
+  font-family:var(--f-mono);
+  font-size:10.5px;
+  letter-spacing:.08em;
+  color:rgba(255,255,255,.35);
+}
+.pest .strike{
+  position:absolute;
+  left:-10%; top:50%;
+  width:0%;
+  height:3px;
+  background:var(--red);
+  transform:translateY(-50%) rotate(-18deg);
+  transition:width .32s var(--ease);
+}
+.pest.zap .strike{ width:120%; }
+.pest.zap .pest-icon{ transform:scale(.9) rotate(-6deg); color:rgba(255,255,255,.35); }
+.pest.zap .pest-label{ color:rgba(255,255,255,.4); text-decoration:line-through; }
+.pest.zap .pest-status{ color:var(--red); }
+.pest.zap .pest-status::before{ content:"✓ "; }
+.pest.zap .pest-status.txt::after{ content:"Neutralisé"; }
+.pest::after{
+  content:"";
+  position:absolute; right:14px; bottom:14px;
+  width:34px; height:34px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:50%;
+}
+
+/* ============================================================
+   FILIERES
+   ============================================================ */
+.filieres-band{
+  margin-top:46px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.grain-tag{
+  font-family:var(--f-mono);
+  font-size:13.5px;
+  letter-spacing:.04em;
+  padding:14px 20px;
+  background:var(--panel);
+  border:1px dashed var(--line);
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.grain-tag em{ font-style:normal; color:var(--gold-dk); font-weight:700; }
+
+.stat-line{
+  margin-top:40px;
+  display:flex;
+  align-items:baseline;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.stat-line b{
+  font-family:var(--f-display);
+  font-size:clamp(48px,7vw,84px);
+  color:var(--green);
+  line-height:.9;
+}
+.stat-line span{ font-size:15px; color:var(--ink-soft); max-width:30ch; }
+
+/* ============================================================
+   PROCESS
+   ============================================================ */
+.process-list{
+  margin-top:48px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+@media (max-width:900px){ .process-list{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .process-list{ grid-template-columns:1fr; } }
+.process-step{
+  background:var(--panel);
+  padding:32px 26px;
+  position:relative;
+}
+.process-step .num{
+  font-family:var(--f-mono);
+  font-size:12px;
+  color:var(--gold-dk);
+  letter-spacing:.06em;
+}
+.process-step h4{
+  margin-top:20px;
+  font-family:var(--f-body);
+  font-weight:800;
+  text-transform:none;
+  font-size:17px;
+  letter-spacing:0;
+}
+.process-step p{
+  margin-top:10px;
+  font-size:13.8px;
+  color:var(--ink-soft);
+}
+.process-step .arrow{
+  position:absolute;
+  right:-14px; top:32px;
+  width:26px; height:26px;
+  color:var(--ink-faint);
+  z-index:2;
+  display:none;
+}
+@media (min-width:901px){
+  .process-step:not(:last-child) .arrow{ display:block; }
+}
+
+/* ============================================================
+   SECTORS
+   ============================================================ */
+.sectors{ background:var(--bg-alt); }
+.sector-grid{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:16px;
+}
+@media (max-width:980px){ .sector-grid{ grid-template-columns:repeat(3,1fr); } }
+@media (max-width:620px){ .sector-grid{ grid-template-columns:repeat(2,1fr); } }
+.sector{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:22px 16px;
+  text-align:center;
+}
+.sector .sec-icon{ width:26px; height:26px; margin:0 auto 12px; color:var(--green); }
+.sector span{ font-size:12.5px; color:var(--ink-soft); line-height:1.4; display:block; }
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact{ background:var(--forest); color:#fff; }
+.contact .eyebrow{ color:var(--gold); }
+.contact .eyebrow::before{ background:var(--gold); }
+.contact h2{ color:#fff; font-size:clamp(28px,3.6vw,46px); max-width:14ch; }
+.contact-grid{
+  margin-top:46px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  background:rgba(255,255,255,.14);
+}
+@media (max-width:860px){ .contact-grid{ grid-template-columns:1fr; } }
+.contact-card{
+  background:var(--forest-2);
+  padding:30px 28px;
+}
+.contact-card .cc-icon{ width:26px; height:26px; color:var(--gold); margin-bottom:16px; }
+.contact-card h4{
+  font-family:var(--f-mono);
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.5);
+  margin-bottom:12px;
+}
+.contact-card a.big-link, .contact-card p.big-link{
+  display:block;
+  font-family:var(--f-body);
+  font-weight:700;
+  font-size:19px;
+  margin-bottom:6px;
+  transition:color .2s;
+}
+.contact-card a.big-link:hover{ color:var(--gold); }
+.map-frame{
+  grid-column:1/-1;
+  height:340px;
+  filter:grayscale(.15) contrast(1.05);
+}
+.map-frame iframe{ width:100%; height:100%; border:0; display:block; }
+
+.contact-actions{
+  margin-top:34px;
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  background:var(--forest);
+  border-top:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.55);
+  padding:44px 0 28px;
+}
+.footer-grid{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:24px;
+  flex-wrap:wrap;
+}
+.footer-brand{ display:flex; align-items:center; gap:12px; }
+.footer-brand .brand-mark{ background:var(--gold); color:var(--forest); }
+.footer-brand b{ color:#fff; font-family:var(--f-display); font-size:18px; text-transform:uppercase; }
+.footer-nav{ display:flex; gap:22px; flex-wrap:wrap; }
+.footer-nav a{ font-family:var(--f-mono); font-size:12px; letter-spacing:.05em; text-transform:uppercase; }
+.footer-nav a:hover{ color:#fff; }
+.footer-bottom{
+  margin-top:36px;
+  padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.08);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  font-family:var(--f-mono);
+  font-size:11.5px;
+}
+
+/* back to top */
+.totop{
+  position:fixed;
+  right:22px; bottom:22px;
+  width:48px; height:48px;
+  border-radius:50%;
+  background:var(--forest);
+  color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  z-index:90;
+  opacity:0; pointer-events:none;
+  transform:translateY(10px);
+  transition:opacity .3s, transform .3s;
+  border:none;
+}
+.totop.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+.totop svg{ width:18px; height:18px; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site" id="siteHeader">
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <span class="brand-mark">IHE</span>
+      <span class="brand-word">Ivoire Hygiène<b>Environnement</b></span>
+    </a>
+    <nav class="main" id="mainNav">
+      <a href="#services">Services</a>
+      <a href="#nuisibles">Nuisibles</a>
+      <a href="#processus">Processus</a>
+      <a href="#certification">Certification</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="tel" href="tel:+2250777888810">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.79.68 2.63a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.45-1.25a2 2 0 0 1 2.11-.45c.84.33 1.73.56 2.63.68A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="tel-label">07 77 88 88 10</span>
+      </a>
+      <a href="#contact" class="btn btn-primary" style="display:none" id="headerCta">Devis</a>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <div class="close-row">
+    <button id="closeNav" aria-label="Fermer le menu">✕</button>
+  </div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#nuisibles">Nuisibles</a></li>
+    <li><a href="#processus">Processus</a></li>
+    <li><a href="#certification">Certification</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="mn-contact">
+    <a href="tel:+2252723439179">+225 27 23 43 91 79</a><br>
+    <a href="tel:+2250777888810">07 77 88 88 10</a><br>
+    <a href="mailto:ivoirehygienee@gmail.com">ivoirehygienee@gmail.com</a>
+  </div>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<div id="top"></div>
+<section class="hero">
+  <div class="mist" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-head reveal in">
+        <h1>
+          <span>Désinsectisation.</span>
+          <span>Dératisation.</span>
+          <span class="accent">Certification.</span>
+        </h1>
+        <p class="hero-sub">Ivoire Hygiène Environnement (IHE) assainit vos bureaux, protège vos stocks agro-alimentaires et délivre les attestations phytosanitaires qui gardent votre activité conforme — à Abidjan et dans la sous-région.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Demander une intervention</a>
+          <a href="#services" class="btn btn-ghost">Voir nos domaines d'action</a>
+        </div>
+      </div>
+      <div class="stamp-wrap reveal in">
+        <div class="stamp">
+          <svg viewBox="0 0 220 220">
+            <g class="stamp-rotate">
+              <defs>
+                <path id="stampCircle" d="M 110,110 m -88,0 a 88,88 0 1,1 176,0 a 88,88 0 1,1 -176,0"/>
+              </defs>
+              <circle cx="110" cy="110" r="106" fill="none" stroke="#0B2318" stroke-width="1"/>
+              <circle cx="110" cy="110" r="70" fill="none" stroke="#0B2318" stroke-width="1"/>
+              <text font-family="Space Mono" font-size="10.5" letter-spacing="3" fill="#0B2318">
+                <textPath href="#stampCircle" startOffset="0%">CERTIFICATION PHYTOSANITAIRE • ATTESTATION DÉSINSECTISATION •</textPath>
+              </text>
+            </g>
+          </svg>
+          <div class="stamp-center">
+            <b>IHE</b>
+            <small>Depuis Abidjan</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillars-nav reveal in">
+      <a href="#services" class="pillar-chip">
+        <svg class="pc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c3 3 5 6 5 10a5 5 0 0 1-10 0c0-4 2-7 5-10Z"/><path d="M9 15c-2 0-4 1.5-4 4"/></svg>
+        <h4>Hygiène phytosanitaire &amp; environnement</h4>
+        <p>Publique · agro-alimentaire · rurale</p>
+      </a>
+      <a href="#nettoyage" class="pillar-chip">
+        <svg class="pc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18"/><path d="M7 21V9l5-5 5 5v12"/><path d="M10 21v-6h4v6"/></svg>
+        <h4>Nettoyage des bureaux / locaux</h4>
+        <p>Locaux administratifs</p>
+      </a>
+      <a href="#certification" class="pillar-chip">
+        <svg class="pc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 22l5-3 5 3-1.5-9.5"/></svg>
+        <h4>Certification phytosanitaire</h4>
+        <p>Attestations officielles</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="row">
+      <span>Moustiques</span><span>Mouches</span><span>Cafards</span><span>Puces</span><span>Punaises de lit</span><span>Tiques</span><span>Mille-pattes</span><span>Mollusques</span><span>Reptiles</span><span>Rats</span><span>Souris</span>
+      <span>Moustiques</span><span>Mouches</span><span>Cafards</span><span>Puces</span><span>Punaises de lit</span><span>Tiques</span><span>Mille-pattes</span><span>Mollusques</span><span>Reptiles</span><span>Rats</span><span>Souris</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="about section" id="apropos">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <p class="eyebrow">Qui sommes-nous</p>
+      <h2>Une réponse structurée aux enjeux d'hygiène du pays</h2>
+      <div class="about-body">
+        <p>Ivoire Hygiène Environnement (IHE) a été créée pour répondre aux besoins d'hygiène environnementale de la Côte d'Ivoire et de la sous-région. Nous intervenons sur tous les types d'hygiène : dératisation, désinsectisation, entretien des bureaux, création et entretien d'espaces verts, entretien des magasins et des entrepôts.</p>
+        <p>Dynamique et rigoureuse, IHE se distingue par la qualité constante de ses prestations. Nous accompagnons les entreprises comme les administrations publiques en leur fournissant des solutions adaptées à leurs besoins, pour qu'elles restent toujours compétitives.</p>
+      </div>
+      <div class="motto">
+        <span>Efficacité</span><span>Rapidité</span><span>Rentabilité</span>
+      </div>
+    </div>
+    <div class="about-panel reveal">
+      <div class="about-panel-inner">
+        <div class="about-stat">
+          <b>03</b>
+          <span>Pôles d'intervention&nbsp;: phytosanitaire, nettoyage, certification</span>
+        </div>
+        <div class="about-divider"></div>
+        <div class="about-stat">
+          <b>08</b>
+          <span>Filières agricoles protégées par fumigation</span>
+        </div>
+        <div class="about-divider"></div>
+        <div class="about-stat">
+          <b>09</b>
+          <span>Familles de nuisibles ciblées et neutralisées</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES — PILIER 1 (tabs)
+     ============================================================ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <div>
+        <p class="eyebrow">Nos domaines d'intervention</p>
+        <h2>Hygiène phytosanitaire &amp; environnement</h2>
+      </div>
+      <p style="max-width:34ch;color:var(--ink-soft);font-size:14.5px;">Le premier pôle d'IHE, décliné en quatre volets selon votre terrain&nbsp;: espace public, filière agro-alimentaire, exploitation rurale ou espace vert.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="tabbar" id="tabbar" role="tablist">
+        <button class="tabbtn active" data-tab="publique">Hygiène publique</button>
+        <button class="tabbtn" data-tab="agro">Hygiène agro-alimentaire</button>
+        <button class="tabbtn" data-tab="rurale">Hygiène rurale</button>
+        <button class="tabbtn" data-tab="environnement">Environnement</button>
+      </div>
+
+      <div class="tabpanel active" data-panel="publique">
+        <div class="subgrid">
+          <div class="subcard">
+            <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>
+            <h4>Désinsectisation</h4>
+            <ul>
+              <li>Moustiques, mouches, cafards</li>
+              <li>Puces, punaises de lit, tiques</li>
+              <li>Et autres insectes nuisibles</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="3"/><path d="M11.5 11.5 20 20M15 20h5v-5"/></svg>
+            <h4>Dératisation</h4>
+            <ul>
+              <li>Rats et souris</li>
+              <li>Diagnostic des points d'accès</li>
+              <li>Pose de dispositifs adaptés</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h2m2-6 1.5 1.5M3 12c4-4 14-4 18 0M7 15c2.5-2 7.5-2 10 0"/></svg>
+            <h4>Anti-mollusques &amp; mille-pattes</h4>
+            <ul>
+              <li>Traitements ciblés des sols</li>
+              <li>Zones humides et jardins</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17c4-8 8-10 12-10 3 0 6 2 6 5s-3 3-4 1c-1-2 1-3 2-1"/></svg>
+            <h4>Répulsion des reptiles</h4>
+            <ul>
+              <li>Serpents et assimilés</li>
+              <li>Sécurisation des abords</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpanel" data-panel="agro">
+        <div class="service-simple">
+          <div class="ss-side">
+            <svg class="ss-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-8h6v8"/></svg>
+            <h4>Entrepôts, magasins &amp; navires</h4>
+          </div>
+          <div class="ss-main">
+            <span class="pill">Traitement des entrepôts et magasins</span>
+            <span class="pill">Traitement des conteneurs</span>
+            <span class="pill">Traitement des cales de navires</span>
+            <span class="pill">Fumigation et entretien des stocks</span>
+          </div>
+        </div>
+        <p style="margin-top:26px;font-size:14px;color:var(--ink-soft);max-width:60ch;">La fumigation protège vos stocks stratégiques&nbsp;: <strong>cacao, café, anacarde, riz, farine, maïs, copra et tourteau de coton</strong> — voir le détail des filières plus bas.</p>
+      </div>
+
+      <div class="tabpanel" data-panel="rurale">
+        <div class="subgrid">
+          <div class="subcard">
+            <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M6 21V10l6-6 6 6v11"/></svg>
+            <h4>Désinfection des fermes</h4>
+            <ul>
+              <li>Bâtiments d'élevage</li>
+              <li>Zones de stockage rural</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c4-2 7-6 7-11a7 7 0 0 0-14 0c0 5 3 9 7 11Z"/></svg>
+            <h4>Entretien des plantations</h4>
+            <ul>
+              <li>Suivi phytosanitaire</li>
+              <li>Traitements préventifs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpanel" data-panel="environnement">
+        <div class="service-simple">
+          <div class="ss-side">
+            <svg class="ss-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c3 3 5 6 5 10a5 5 0 0 1-10 0c0-4 2-7 5-10Z"/><path d="M9 15c-2 0-4 1.5-4 4"/></svg>
+            <h4>Espaces verts</h4>
+          </div>
+          <div class="ss-main">
+            <span class="pill">Création d'espaces verts</span>
+            <span class="pill">Entretien d'espaces verts</span>
+            <span class="pill">Tonte et taille</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NETTOYAGE + CERTIFICATION (cards simples)
+     ============================================================ -->
+<section class="section section-tight" id="nettoyage" style="background:var(--bg-alt);">
+  <div class="wrap">
+    <div class="service-simple reveal">
+      <div class="ss-side">
+        <svg class="ss-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18"/><path d="M7 21V9l5-5 5 5v12"/><path d="M10 21v-6h4v6"/></svg>
+        <h4>Nettoyage des bureaux / locaux</h4>
+      </div>
+      <div class="ss-main">
+        <span class="pill">Nettoyage des locaux administratifs</span>
+        <span class="pill">Bureaux &amp; open-spaces</span>
+        <span class="pill">Sanitaires &amp; parties communes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="certification">
+  <div class="wrap">
+    <div class="service-simple reveal">
+      <div class="ss-side" style="background:var(--green-dk);">
+        <svg class="ss-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 22l5-3 5 3-1.5-9.5"/></svg>
+        <h4>Certification phytosanitaire</h4>
+      </div>
+      <div class="ss-main">
+        <span class="pill">Attestation phytosanitaire</span>
+        <span class="pill">Attestation de désinsectisation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PESTS GRID (signature interactive)
+     ============================================================ -->
+<section class="section pests" id="nuisibles">
+  <div class="wrap">
+    <p class="eyebrow reveal">Neutralisation</p>
+    <h2 class="reveal">Les nuisibles que nous éliminons</h2>
+    <p class="pests-sub reveal">Survolez — ou touchez sur mobile — un nuisible pour voir comment nous le traitons.</p>
+
+    <div class="pest-grid reveal-stagger" id="pestGrid">
+      <!-- items injected identically in HTML for no-js fallback -->
+      <div class="pest" data-pest="moustiques" style="--i:0">
+        <svg class="pest-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="24" cy="24" rx="4" ry="9"/><path d="M24 15v-8M18 10l6 5 6-5M14 20l10 4M34 20l-10 4M16 32l8-4M32 32l-8-4M24 33v7"/></svg>
+        <span class="pest-label">Moustiques</span>
+        <span class="pest-status txt"></span>
+        <span class="strike"></span>
+      </div>
+      <div class="pest" data-pest="mouches" style="--i:1">
+        <svg class="pest-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="26" r="7"/><circle cx="24" cy="15" r="4"/><path d="M12 18l8 6M36 18l-8 6M14 30l7-2M34 30l-7-2M20 32l4 5 4-5"/></svg>
+        <span class="pest-label">Mouches</span>
+        <span class="pest-status txt"></span>
+        <span class="strike"></span>
+      </div>
+      <div class="pest" data-pest="cafards" style="--i:2">
+        <svg class="pest-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="24" cy="26" rx="9" ry="13"/><path d="M24 13V7M20 9l4 4 4-4M13 18l-6-3M13 24l-7 0M14 30l-6 3M35 18l6-3M35 24l7 0M34 30l6 3"/></svg>
+        <span class="pest-label">Cafards</span>
+        <span class="pest-status txt"></span>
+        <span class="strike"></span>
+      </div>
+      <div class="pest" data-pest="puces" style="--i:3">
+        <svg class="pest-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="22" cy="24" r="6"/><path d="M27 20l7-6M27 28l8 2M22 30l-2 8M17 22l-8-2M17 27l-7 4"/></svg>
+        <span class="pest-label">Puces</span>
+        <span class="pest-status txt"></span>
+        <span class="strike"></span>
+      </div>
+      <div class="pest" data-pest="punaises" style="--i:4">
+        <svg class="pest-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="24" cy="25" rx="8" ry="11"/><circle cx="24" cy="12" r="3"/><path d="M14 20l-7-2M14 27l-7 3M34 20l7-2M34 27l7 3"/></svg>
+        <span class="pest-label">Punaises de lit</span>
+        <span class="pest-status txt"></span>
+        <span class="strike"></span>
+      </div>
+      <div class="pest" data-pest="tiques" style="--i:5">
+        <svg class="pest-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="9"/><path d="M17 17l-6-6M31 17l6-6M17 31l-6 6M31 31l6 6M15 24H7M41 24h-8"/></svg>
+        <span class="pest-label">Tiques</span>
+        <span class="pest-status txt"></span>
+        <span class="strike"></span>
+      </div>
+      <div class="pest" data-pest="millepattes" style="--i:6">
+        <svg class="pest-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 24h32"/><path d="M12 24l-4-5M12 24l-4 5M18 24l-4-5M18 24l-4 5M24 24l-4-5M24 24l-4 5M30 24l-4-5M30 24l-4 5M36 24l-4-5M36 24l-4 5M40 20l4-4M40 28l4 4"/></svg>
+        <span class="pest-label">Mille-pattes &amp; mollusques</span>
+        <span class="pest-status txt"></span>
+        <span class="strike"></span>
+      </div>
+      <div class="pest" data-pest="reptiles" style="--i:7">
+        <svg class="pest-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 30c4-8 6 8 10 0s6-8 10 0 6 8 10 0"/><circle cx="38" cy="18" r="3"/></svg>
+        <span class="pest-label">Reptiles (serpents)</span>
+        <span class="pest-status txt"></span>
+        <span class="strike"></span>
+      </div>
+      <div class="pest" data-pest="rats" style="--i:8">
+        <svg class="pest-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="20" cy="26" rx="10" ry="7"/><circle cx="10" cy="20" r="4"/><path d="M6 17l-2-3M13 17l1-4M30 26c6 0 10-4 14-2"/></svg>
+        <span class="pest-label">Rats &amp; souris</span>
+        <span class="pest-status txt"></span>
+        <span class="strike"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FILIERES AGRO
+     ============================================================ -->
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow reveal">Fumigation &amp; stockage</p>
+    <h2 class="reveal" style="font-size:clamp(28px,3.6vw,46px);max-width:20ch;">Les filières agricoles sous protection</h2>
+    <div class="stat-line reveal">
+      <b id="filiereCount">0</b>
+      <span>filières agricoles protégées contre les nuisibles de stockage par nos traitements de fumigation.</span>
+    </div>
+    <div class="filieres-band reveal-stagger" id="grainBand">
+      <div class="grain-tag" style="--i:0"><em>01</em> Cacao</div>
+      <div class="grain-tag" style="--i:1"><em>02</em> Café</div>
+      <div class="grain-tag" style="--i:2"><em>03</em> Anacarde</div>
+      <div class="grain-tag" style="--i:3"><em>04</em> Riz</div>
+      <div class="grain-tag" style="--i:4"><em>05</em> Farine</div>
+      <div class="grain-tag" style="--i:5"><em>06</em> Maïs</div>
+      <div class="grain-tag" style="--i:6"><em>07</em> Copra</div>
+      <div class="grain-tag" style="--i:7"><em>08</em> Tourteau de coton</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROCESSUS
+     ============================================================ -->
+<section class="section section-tight" id="processus" style="background:var(--bg-alt);">
+  <div class="wrap">
+    <p class="eyebrow reveal">Comment ça se passe</p>
+    <h2 class="reveal" style="font-size:clamp(26px,3.4vw,40px);">De votre appel à votre attestation</h2>
+
+    <div class="process-list reveal-stagger">
+      <div class="process-step" style="--i:0">
+        <span class="num">01</span>
+        <h4>Prise de contact</h4>
+        <p>Vous nous appelez ou nous écrivez&nbsp;; nous qualifions votre besoin (site, surface, nuisibles concernés).</p>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+      <div class="process-step" style="--i:1">
+        <span class="num">02</span>
+        <h4>Diagnostic &amp; devis</h4>
+        <p>Visite technique sur site si nécessaire, puis devis clair, adapté à votre budget et sans surprise.</p>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+      <div class="process-step" style="--i:2">
+        <span class="num">03</span>
+        <h4>Intervention</h4>
+        <p>Traitement, désinsectisation, dératisation, fumigation ou nettoyage, réalisé par nos techniciens équipés.</p>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+      <div class="process-step" style="--i:3">
+        <span class="num">04</span>
+        <h4>Attestation &amp; suivi</h4>
+        <p>Remise de votre attestation phytosanitaire ou de désinsectisation, avec recommandations de suivi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTEURS
+     ============================================================ -->
+<section class="section sectors">
+  <div class="wrap">
+    <p class="eyebrow reveal">Pour qui</p>
+    <h2 class="reveal" style="font-size:clamp(26px,3.4vw,40px);">Nous intervenons auprès de</h2>
+    <div class="sector-grid reveal-stagger">
+      <div class="sector" style="--i:0">
+        <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/></svg>
+        <span>Administrations publiques</span>
+      </div>
+      <div class="sector" style="--i:1">
+        <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="7" width="16" height="14"/><path d="M9 21V3h6v18"/></svg>
+        <span>Entreprises &amp; bureaux</span>
+      </div>
+      <div class="sector" style="--i:2">
+        <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18h16M6 18V9l6-4 6 4v9"/><circle cx="12" cy="12" r="1.5"/></svg>
+        <span>Ports, cales &amp; entrepôts</span>
+      </div>
+      <div class="sector" style="--i:3">
+        <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c4-2 7-6 7-11a7 7 0 0 0-14 0c0 5 3 9 7 11Z"/></svg>
+        <span>Exploitations agricoles &amp; fermes</span>
+      </div>
+      <div class="sector" style="--i:4">
+        <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c3 3 5 6 5 10a5 5 0 0 1-10 0c0-4 2-7 5-10Z"/><path d="M9 15c-2 0-4 1.5-4 4"/></svg>
+        <span>Collectivités &amp; espaces verts</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow reveal">Contact</p>
+    <h2 class="reveal">Parlons de votre site</h2>
+    <p style="margin-top:16px;color:rgba(255,255,255,.6);max-width:52ch;font-size:15px;" class="reveal">Appelez-nous, écrivez-nous, ou passez directement à notre bureau de Yopougon. Nous répondons rapidement, en cohérence avec notre engagement de rapidité.</p>
+
+    <div class="contact-actions reveal">
+      <a href="https://wa.me/2250777888810" target="_blank" rel="noopener" class="btn btn-gold">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.4 1.26 4.83L2 22l5.42-1.34a9.9 9.9 0 0 0 4.62 1.13h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.09c-.24.68-1.4 1.3-1.93 1.35-.5.05-1.02.24-3.42-.72-2.9-1.16-4.76-4.11-4.9-4.3-.14-.19-1.17-1.56-1.17-2.98s.73-2.11 1-2.4c.24-.27.53-.34.71-.34h.5c.16 0 .38-.02.58.44.24.58.8 2 .87 2.14.07.14.12.31.02.5-.1.19-.15.31-.3.48-.14.17-.3.37-.43.5-.14.14-.29.29-.13.57.17.28.75 1.24 1.61 2 1.1.98 2.03 1.29 2.31 1.43.29.14.45.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.7-.17 1.38Z"/></svg>
+        WhatsApp direct
+      </a>
+      <a href="tel:+2252723439179" class="btn btn-light">Appeler IHE</a>
+    </div>
+
+    <div class="contact-grid reveal-stagger">
+      <div class="contact-card" style="--i:0">
+        <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.79.68 2.63a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.45-1.25a2 2 0 0 1 2.11-.45c.84.33 1.73.56 2.63.68A2 2 0 0 1 22 16.92z"/></svg>
+        <h4>Téléphone</h4>
+        <a class="big-link" href="tel:+2252723439179">+225 27 23 43 91 79</a>
+        <a class="big-link" href="tel:+2250777888810">07 77 88 88 10</a>
+        <a class="big-link" href="tel:+2250103767675">01 03 76 76 75</a>
+      </div>
+      <div class="contact-card" style="--i:1">
+        <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>
+        <h4>Email &amp; adresse</h4>
+        <a class="big-link" href="mailto:ivoirehygienee@gmail.com">ivoirehygienee@gmail.com</a>
+        <p class="big-link" style="font-weight:500;font-size:15px;color:rgba(255,255,255,.75);">20 BP 1636 Abidjan 20<br>Abidjan, Yopougon — Niangon Cité CIE</p>
+      </div>
+      <div class="map-frame">
+        <iframe title="Localisation IHE — Yopougon, Niangon Cité CIE, Abidjan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Niangon%20Cit%C3%A9%20CIE%2C%20Yopougon%2C%20Abidjan%2C%20C%C3%B4te%20d%27Ivoire&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark">IHE</span>
+        <div>
+          <b>Ivoire Hygiène Environnement</b><br>
+          <span style="font-family:var(--f-mono);font-size:11.5px;">Efficacité — Rapidité — Rentabilité</span>
+        </div>
+      </div>
+      <nav class="footer-nav">
+        <a href="#services">Services</a>
+        <a href="#nuisibles">Nuisibles</a>
+        <a href="#processus">Processus</a>
+        <a href="#certification">Certification</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Ivoire Hygiène Environnement (IHE). Tous droits réservés.</span>
+      <span>Yopougon, Niangon Cité CIE — Abidjan, Côte d'Ivoire</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Retour en haut">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* header scroll state */
+const header = document.getElementById('siteHeader');
+const totop = document.getElementById('totop');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  header.classList.toggle('scrolled', y > 40);
+  totop.classList.toggle('show', y > 700);
+}, { passive:true });
+
+/* mobile nav */
+const burger = document.getElementById('burgerBtn');
+const mobileNav = document.getElementById('mobileNav');
+const closeNav = document.getElementById('closeNav');
+burger.addEventListener('click', () => mobileNav.classList.add('open'));
+closeNav.addEventListener('click', () => mobileNav.classList.remove('open'));
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+/* back to top */
+totop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+/* reveal on scroll */
+const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      if (e.target.classList.contains('reveal-stagger')) {
+        [...e.target.children].forEach(c => c.classList.add('in'));
+      }
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold:0.15 });
+revealEls.forEach(el => io.observe(el));
+document.querySelectorAll('.reveal-stagger').forEach(group => {
+  [...group.children].forEach(c => c.classList.add('reveal'));
+});
+
+/* active nav link on scroll */
+const sections = ['services','nuisibles','processus','certification','contact'].map(id => document.getElementById(id)).filter(Boolean);
+const navLinks = document.querySelectorAll('nav.main a');
+const navIo = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px' });
+sections.forEach(s => navIo.observe(s));
+
+/* tabs */
+const tabbtns = document.querySelectorAll('.tabbtn');
+const tabpanels = document.querySelectorAll('.tabpanel');
+tabbtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabbtns.forEach(b => b.classList.remove('active'));
+    tabpanels.forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelector('.tabpanel[data-panel="' + btn.dataset.tab + '"]').classList.add('active');
+  });
+});
+
+/* pest neutralize interaction */
+const pests = document.querySelectorAll('.pest');
+pests.forEach(p => {
+  const toggle = () => p.classList.toggle('zap');
+  p.addEventListener('mouseenter', () => p.classList.add('zap'));
+  p.addEventListener('mouseleave', () => p.classList.remove('zap'));
+  p.addEventListener('click', toggle);
+});
+
+/* filiere counter */
+const counterEl = document.getElementById('filiereCount');
+let counted = false;
+const counterIo = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !counted) {
+      counted = true;
+      let n = 0;
+      const target = 8;
+      const step = () => {
+        n++;
+        counterEl.textContent = String(n).padStart(2,'0');
+        if (n < target) requestAnimationFrame(() => setTimeout(step, 90));
+      };
+      step();
+    }
+  });
+}, { threshold:0.5 });
+counterIo.observe(counterEl);
+</script>
+</body>
+</html>
