@@ -440,6 +440,73 @@ nav.main a:hover::after,nav.main a.active::after{ right:0; }
 }
 
 /* ============================================================
+   HERO BACKGROUND PHOTO
+   ============================================================ */
+.hero-bg-photo{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+}
+.hero-bg-photo::after{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(90deg,
+    var(--bg) 0%,
+    var(--bg) 24%,
+    rgba(241,244,236,.82) 38%,
+    rgba(241,244,236,.35) 58%,
+    rgba(241,244,236,.05) 78%
+  );
+}
+.hero-bg-photo img{
+  width:100%; height:100%;
+  object-fit:cover;
+  object-position:70% 55%;
+  display:block;
+}
+@media (max-width:900px){
+  .hero-bg-photo::after{
+    background:linear-gradient(180deg,
+      rgba(241,244,236,.55) 0%,
+      var(--bg) 62%,
+      var(--bg) 100%
+    );
+  }
+}
+
+/* ============================================================
+   HERO BACKGROUND SCENE (filigrane)
+   ============================================================ */
+.hero-bg-scene{
+  position:absolute;
+  right:-6%;
+  bottom:-10%;
+  width:640px;
+  max-width:60vw;
+  z-index:1;
+  opacity:.15;
+  pointer-events:none;
+  filter:saturate(.85);
+}
+.hero-bg-illustration{ width:100%; height:auto; display:block; }
+.hero-figure-group{ animation:mowbob 0.9s ease-in-out infinite; }
+@keyframes mowbob{
+  0%,100%{ transform:translate(0,0); }
+  50%{ transform:translate(1.5px,-2px); }
+}
+.wheel-spoke{ animation:wheelspin 0.6s linear infinite; }
+@keyframes wheelspin{ to{ transform:rotate(360deg); } }
+.mow-clip{ animation-name:mowclipfly; animation-timing-function:ease-out; animation-iteration-count:infinite; }
+@keyframes mowclipfly{
+  0%{ transform:translate(0,0) scale(1); opacity:1; }
+  100%{ transform:translate(var(--dx,-20px),var(--dy,-10px)) scale(.3); opacity:0; }
+}
+@media (max-width:900px){
+  .hero-bg-scene{ width:420px; max-width:80vw; opacity:.12; right:-10%; bottom:-6%; }
+}
+
+/* ============================================================
    PILLAR CHIPS
    ============================================================ */
 .pillars-nav{
@@ -976,6 +1043,108 @@ footer{
 <section class="hero">
   <div class="mist" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="hero-bg-photo" aria-hidden="true">
+    <img src="images/jardin-espace-vert.jpg" alt="">
+  </div>
+  <div class="hero-bg-scene" aria-hidden="true" style="display:none;">
+    <svg class="hero-bg-illustration" viewBox="0 0 480 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration d'un technicien IHE en combinaison de protection, tondant une pelouse dans un jardin entretenu">
+            <rect x="0" y="0" width="480" height="560" fill="var(--panel)"/>
+            <rect x="0" y="0" width="480" height="132" fill="var(--bg-alt)"/>
+
+            <!-- haie taillée -->
+            <path d="M0,132 C18,96 36,94 54,112 C72,86 96,84 116,108 C136,80 162,78 184,104
+      C206,76 232,74 254,102 C276,74 302,72 324,100 C346,74 372,72 394,100
+      C414,76 438,78 460,102 C470,110 476,118 480,124 L480,132 Z" fill="var(--green-dk)"/>
+            <!-- petit arbre -->
+            <line x1="404" y1="96" x2="404" y2="130" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="404" cy="78" r="26" fill="var(--green)"/>
+
+            <!-- pelouse -->
+            <rect x="0" y="132" width="480" height="428" fill="var(--bg)"/>
+            <rect x="0" y="132" width="480" height="20" fill="var(--green)" fill-opacity="0.1"/>
+        <rect x="0" y="152" width="480" height="20" fill="var(--green)" fill-opacity="0.045"/>
+        <rect x="0" y="172" width="480" height="20" fill="var(--green)" fill-opacity="0.1"/>
+        <rect x="0" y="192" width="480" height="20" fill="var(--green)" fill-opacity="0.045"/>
+        <rect x="0" y="212" width="480" height="20" fill="var(--green)" fill-opacity="0.1"/>
+        <rect x="0" y="232" width="480" height="20" fill="var(--green)" fill-opacity="0.045"/>
+        <rect x="0" y="252" width="480" height="20" fill="var(--green)" fill-opacity="0.1"/>
+        <rect x="0" y="272" width="480" height="20" fill="var(--green)" fill-opacity="0.045"/>
+        <rect x="0" y="292" width="480" height="20" fill="var(--green)" fill-opacity="0.1"/>
+        <rect x="0" y="312" width="480" height="20" fill="var(--green)" fill-opacity="0.045"/>
+        <rect x="0" y="332" width="480" height="20" fill="var(--green)" fill-opacity="0.1"/>
+        <rect x="0" y="352" width="480" height="20" fill="var(--green)" fill-opacity="0.045"/>
+        <rect x="0" y="372" width="480" height="20" fill="var(--green)" fill-opacity="0.1"/>
+        <rect x="0" y="392" width="480" height="20" fill="var(--green)" fill-opacity="0.045"/>
+        <rect x="0" y="412" width="480" height="20" fill="var(--green)" fill-opacity="0.1"/>
+        <rect x="0" y="432" width="480" height="20" fill="var(--green)" fill-opacity="0.045"/>
+        <rect x="0" y="452" width="480" height="20" fill="var(--green)" fill-opacity="0.1"/>
+        <rect x="0" y="472" width="480" height="20" fill="var(--green)" fill-opacity="0.045"/>
+        <rect x="0" y="492" width="480" height="20" fill="var(--green)" fill-opacity="0.1"/>
+        <rect x="0" y="512" width="480" height="20" fill="var(--green)" fill-opacity="0.045"/>
+        <rect x="0" y="532" width="480" height="20" fill="var(--green)" fill-opacity="0.1"/>
+        <rect x="0" y="552" width="480" height="20" fill="var(--green)" fill-opacity="0.045"/>
+
+            <!-- ombre au sol -->
+            <ellipse cx="185" cy="512" rx="90" ry="10" fill="rgba(11,35,24,0.08)"/>
+
+            <g class="hero-figure-group">
+              <!-- tondeuse : sac de ramassage -->
+              <path d="M164 388 C160 385 200 383 204 390 L204 422 C198 428 168 428 164 422 Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+              <line x1="172" y1="394" x2="196" y2="418" stroke="var(--line)" stroke-width="1.5"/>
+              <line x1="180" y1="390" x2="200" y2="410" stroke="var(--line)" stroke-width="1.5"/>
+              <line x1="168" y1="404" x2="188" y2="424" stroke="var(--line)" stroke-width="1.5"/>
+
+              <!-- tondeuse : guidon -->
+              <path d="M198 398 L163 300 M223 398 L183 300 M163 300 L183 300" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+              <!-- tondeuse : carter + moteur -->
+              <rect x="193" y="396" width="112" height="30" rx="14" fill="var(--gold)"/>
+              <rect x="223" y="376" width="42" height="21" rx="4" fill="var(--ink)"/>
+              <circle cx="264" cy="386" r="5.5" fill="var(--gold)" stroke="var(--ink)" stroke-width="1.5"/>
+
+              <!-- roues -->
+              <g class="wheel" style="transform-origin:212px 432px;">
+                <circle cx="212" cy="432" r="16" fill="var(--ink)"/>
+                <line x1="212" y1="432" x2="212" y2="418" stroke="var(--gold)" stroke-width="2.5" class="wheel-spoke" style="transform-origin:212px 432px;"/>
+              </g>
+              <g class="wheel" style="transform-origin:292px 432px;">
+                <circle cx="292" cy="432" r="18" fill="var(--ink)"/>
+                <line x1="292" y1="432" x2="292" y2="416" stroke="var(--gold)" stroke-width="2.5" class="wheel-spoke" style="transform-origin:292px 432px;animation-delay:-0.2s;"/>
+              </g>
+
+              <!-- brins projetés vers le sac -->
+              <ellipse cx="209" cy="399" rx="2.8" ry="1.68" fill="var(--gold)" class="mow-clip" style="--dx:-21px;--dy:-15px;animation-delay:0.54s;animation-duration:0.81s;"/>
+        <ellipse cx="209" cy="406" rx="2.8" ry="1.68" fill="var(--green)" class="mow-clip" style="--dx:-14px;--dy:-13px;animation-delay:0.26s;animation-duration:0.77s;"/>
+        <ellipse cx="204" cy="406" rx="2.4" ry="1.44" fill="var(--gold)" class="mow-clip" style="--dx:-29px;--dy:-12px;animation-delay:0.64s;animation-duration:0.75s;"/>
+        <ellipse cx="202" cy="402" rx="2" ry="1.2" fill="var(--green)" class="mow-clip" style="--dx:-14px;--dy:-16px;animation-delay:0.78s;animation-duration:0.75s;"/>
+        <ellipse cx="208" cy="404" rx="2.4" ry="1.44" fill="var(--gold)" class="mow-clip" style="--dx:-22px;--dy:-13px;animation-delay:0.59s;animation-duration:0.98s;"/>
+        <ellipse cx="204" cy="405" rx="2" ry="1.2" fill="var(--green)" class="mow-clip" style="--dx:-28px;--dy:-8px;animation-delay:0.88s;animation-duration:0.73s;"/>
+
+              <!-- personnage : jambes -->
+              <path d="M150 312 C144 335 140 358 128 402" stroke="#C7CBC2" stroke-width="11" stroke-linecap="round" fill="none"/>
+              <ellipse cx="124" cy="408" rx="11" ry="6" fill="var(--ink)"/>
+              <path d="M178 312 C184 335 190 355 205 398" stroke="#C7CBC2" stroke-width="11" stroke-linecap="round" fill="none"/>
+              <ellipse cx="209" cy="404" rx="11" ry="6" fill="var(--ink)"/>
+
+              <!-- personnage : combinaison -->
+              <path d="M148 228 C141 258 139 286 145 313 L182 313 C189 286 187 258 180 228 Z" fill="#C7CBC2" stroke="var(--ink)" stroke-width="2.5"/>
+              <line x1="163" y1="232" x2="163" y2="308" stroke="rgba(19,38,28,0.15)" stroke-width="1.5"/>
+
+              <!-- personnage : bras -->
+              <path d="M150 236 C158 265 162 285 165 300" stroke="#C7CBC2" stroke-width="10" stroke-linecap="round" fill="none"/>
+              <path d="M177 236 C180 265 182 285 183 300" stroke="#C7CBC2" stroke-width="10" stroke-linecap="round" fill="none"/>
+              <circle cx="165" cy="300" r="7.5" fill="var(--ink)"/>
+              <circle cx="183" cy="300" r="7.5" fill="var(--ink)"/>
+
+              <!-- personnage : capuche + masque -->
+              <circle cx="163" cy="204" r="25" fill="#C7CBC2" stroke="var(--ink)" stroke-width="2.5"/>
+              <circle cx="163" cy="211" r="13.5" fill="var(--ink)"/>
+              <rect x="146" y="207" width="9" height="12" rx="2.5" fill="var(--ink)"/>
+              <rect x="171" y="207" width="9" height="12" rx="2.5" fill="var(--ink)"/>
+              <path d="M152 203 A 13.5 13.5 0 0 1 174 203" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
   </div>
   <div class="wrap">
     <div class="hero-grid">
