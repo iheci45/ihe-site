@@ -348,7 +348,7 @@ nav.main a:hover::after,nav.main a.active::after{ right:0; }
 
 .hero-grid{
   display:grid;
-  grid-template-columns:1.5fr .9fr;
+  grid-template-columns:1fr;
   gap:50px;
   align-items:start;
 }
@@ -702,6 +702,20 @@ nav.main a:hover::after,nav.main a.active::after{ right:0; }
   color:var(--ink-soft);
 }
 @media (max-width:720px){ .service-simple{ grid-template-columns:1fr; } }
+
+.cert-grid{
+  display:grid;
+  grid-template-columns:1.3fr .8fr;
+  gap:48px;
+  align-items:center;
+}
+.cert-stamp-wrap{ display:flex; justify-content:center; }
+.stamp-lg{ width:280px; height:280px; }
+@media (max-width:820px){
+  .cert-grid{ grid-template-columns:1fr; }
+  .cert-stamp-wrap{ order:-1; }
+  .stamp-lg{ width:220px; height:220px; }
+}
 
 /* ============================================================
    PESTS GRID
@@ -1160,7 +1174,7 @@ footer{
           <a href="#services" class="btn btn-ghost">Voir nos domaines d'action</a>
         </div>
       </div>
-      <div class="stamp-wrap reveal in">
+      <div class="stamp-wrap reveal in" style="display:none;">
         <div class="stamp">
           <svg viewBox="0 0 220 220">
             <g class="stamp-rotate">
@@ -1381,18 +1395,41 @@ footer{
 
 <section class="section" id="certification">
   <div class="wrap">
-    <div class="service-simple reveal">
-      <div class="ss-side" style="background:var(--green-dk);">
-        <svg class="ss-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 22l5-3 5 3-1.5-9.5"/></svg>
-        <h4>Certification phytosanitaire</h4>
+    <div class="cert-grid reveal">
+      <div class="service-simple" style="margin:0;">
+        <div class="ss-side" style="background:var(--green-dk);">
+          <svg class="ss-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 22l5-3 5 3-1.5-9.5"/></svg>
+          <h4>Certification phytosanitaire</h4>
+        </div>
+        <div class="ss-main">
+          <span class="pill">Attestation phytosanitaire</span>
+          <span class="pill">Attestation de désinsectisation</span>
+        </div>
       </div>
-      <div class="ss-main">
-        <span class="pill">Attestation phytosanitaire</span>
-        <span class="pill">Attestation de désinsectisation</span>
+      <div class="cert-stamp-wrap">
+        <div class="stamp stamp-lg">
+          <svg viewBox="0 0 220 220">
+            <g class="stamp-rotate">
+              <defs>
+                <path id="stampCircle2" d="M 110,110 m -88,0 a 88,88 0 1,1 176,0 a 88,88 0 1,1 -176,0"/>
+              </defs>
+              <circle cx="110" cy="110" r="106" fill="none" stroke="#0B2318" stroke-width="1"/>
+              <circle cx="110" cy="110" r="70" fill="none" stroke="#0B2318" stroke-width="1"/>
+              <text font-family="Space Mono" font-size="10.5" letter-spacing="3" fill="#0B2318">
+                <textPath href="#stampCircle2" startOffset="0%">CERTIFICATION PHYTOSANITAIRE • ATTESTATION DÉSINSECTISATION •</textPath>
+              </text>
+            </g>
+          </svg>
+          <div class="stamp-center">
+            <b>IHE</b>
+            <small>Depuis Abidjan</small>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
 
 <!-- ============================================================
      PESTS GRID (signature interactive)
